@@ -1,0 +1,2 @@
+"outcome","focal_effect","attempted_specifications","valid_specifications","median_logit_equivalent_estimate","min_estimate","max_estimate","proportion_negative","proportion_interval_below_zero","singular_fit_proportion"
+"Gift given among eligible kin dyads","Recipient age minus giver age, per decade; negative favors younger recipients",60,60,0.0441561522536509,-0.188564278399571,0.396043708834407,0.283333333333333,0,0.3

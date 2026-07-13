@@ -1,0 +1,7 @@
+"curve","statistic","direction","observed","null_median","null_lower_95","null_upper_95","p_mid","p_plus_one","permutations"
+"recipient-age count curve","median_dominant","two-sided, oriented to each curve's dominant sign",0.111739556637773,0.0843944917472403,-0.00362385351917545,0.275680389626404,0.368,0.369261477045908,500
+"recipient-age count curve","dominant_count","two-sided, oriented to each curve's dominant sign",8,8,4,8,0.387,0.774451097804391,500
+"recipient-age count curve","significant_dominant_count","two-sided, oriented to each curve's dominant sign",0,0,0,8,0.578,1,500
+"recipient-age count curve","median_expected","one-sided, negative age effect predicted",0.111739556637773,-0.00025430730348295,-0.251323075622625,0.204348937069905,0.184,0.18562874251497,500
+"recipient-age count curve","expected_count","one-sided, negative age effect predicted",8,4,0,8,0.187,0.375249500998004,500
+"recipient-age count curve","significant_expected_count","one-sided, negative age effect predicted",0,0,0,4,0.534,1,500

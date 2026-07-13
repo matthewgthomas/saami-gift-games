@@ -1,0 +1,2 @@
+"sensitivity","status","criterion","observed_ebfmi","reason"
+"partially pooled Stan BISoN edge model","excluded","all chain E-BFMI >= 0.30","0.005801; 0.011862; 0.010911; 0.009046","Severely low E-BFMI despite zero divergences and zero treedepth hits"

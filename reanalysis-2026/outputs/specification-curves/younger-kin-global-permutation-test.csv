@@ -1,0 +1,7 @@
+"curve","statistic","direction","observed","null_median","null_lower_95","null_upper_95","p_mid","p_plus_one","permutations"
+"younger-kin dyadic curve","median_dominant","two-sided, oriented to each curve's dominant sign",0.0441561522536509,0.0878506904399864,0.00325052383076394,0.329500765090937,0.7125,0.713097713097713,480
+"younger-kin dyadic curve","dominant_count","two-sided, oriented to each curve's dominant sign",43,47,31,60,0.664583333333333,0.67983367983368,480
+"younger-kin dyadic curve","significant_dominant_count","two-sided, oriented to each curve's dominant sign",0,0,0,10.025,0.711458333333333,1,480
+"younger-kin dyadic curve","median_expected","one-sided, negative age effect predicted",-0.0441561522536509,-0.0559404013104022,-0.324882887803478,0.193634924857333,0.466666666666667,0.467775467775468,480
+"younger-kin dyadic curve","expected_count","one-sided, negative age effect predicted",17,18,0,60,0.520833333333333,0.532224532224532,480
+"younger-kin dyadic curve","significant_expected_count","one-sided, negative age effect predicted",0,0,0,4,0.653125,1,480

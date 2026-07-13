@@ -1,0 +1,1180 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Contemporary reanalysis of Sámi gift-giving",
+    "description": "Technical reanalysis of social-network and non-network hypotheses.",
+    "generatedAt": "2026-07-11T19:46:51Z",
+    "cards": [
+      {
+        "id": "dyads_card",
+        "description": "Observed giver-recipient opportunities used in all dyadic likelihoods.",
+        "dataset": "qa",
+        "sourceId": "dyads",
+        "filter": {
+          "check": "eligible_directed_dyads"
+        },
+        "metrics": [
+          {
+            "label": "Eligible dyads",
+            "field": "value",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "gifts_card",
+        "description": "Reported gifts across the 30 interviewed givers.",
+        "dataset": "qa",
+        "sourceId": "dyads",
+        "filter": {
+          "check": "observed_gifts"
+        },
+        "metrics": [
+          {
+            "label": "Observed gifts",
+            "field": "value",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "spec_card",
+        "description": "Valid younger-kin specifications spanning kin definitions, controls, links, and dependence models.",
+        "dataset": "younger_summary",
+        "sourceId": "spec",
+        "metrics": [
+          {
+            "label": "Valid specifications",
+            "field": "valid_specifications",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "strand_effects",
+        "title": "STRAND direct SRM dyadic effects",
+        "subtitle": "Posterior medians on the log-odds scale; predictors standardized by one SD; 95% credible intervals are in the adjacent table.",
+        "type": "bar",
+        "dataset": "strand_effects",
+        "sourceId": "strand",
+        "encodings": {
+          "x": {
+            "field": "effect",
+            "type": "nominal",
+            "label": "Predictor"
+          },
+          "y": {
+            "field": "estimate",
+            "type": "quantitative",
+            "label": "Posterior median log-odds"
+          },
+          "tooltip": [
+            {
+              "field": "lower_95",
+              "type": "quantitative",
+              "label": "Lower 95%"
+            },
+            {
+              "field": "upper_95",
+              "type": "quantitative",
+              "label": "Upper 95%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "younger_curve",
+        "title": "Younger-kin specification curve",
+        "subtitle": "60 valid specifications; negative estimates support preferential giving to younger kin.",
+        "type": "scatter",
+        "dataset": "younger_curve",
+        "sourceId": "spec",
+        "encodings": {
+          "x": {
+            "field": "specification",
+            "type": "quantitative",
+            "label": "Specification"
+          },
+          "y": {
+            "field": "estimate",
+            "type": "quantitative",
+            "label": "Logit-equivalent age effect per decade"
+          }
+        }
+      },
+      {
+        "id": "recipient_age_curve",
+        "title": "Recipient-age count specifications",
+        "subtitle": "Rate ratios per recipient decade; values below 1 indicate fewer gifts to older recipients.",
+        "type": "bar",
+        "dataset": "recipient_age_curve",
+        "sourceId": "spec",
+        "encodings": {
+          "x": {
+            "field": "specification",
+            "type": "nominal",
+            "label": "Specification"
+          },
+          "y": {
+            "field": "rate_ratio",
+            "type": "quantitative",
+            "label": "Rate ratio"
+          }
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "strand_table",
+        "title": "STRAND direct SRM estimates",
+        "subtitle": "One-SD standardized dyadic predictors.",
+        "dataset": "strand_effects",
+        "sourceId": "strand",
+        "defaultSort": {
+          "field": "estimate",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "effect",
+            "label": "Predictor",
+            "type": "text"
+          },
+          {
+            "field": "estimate",
+            "label": "Median",
+            "format": "number"
+          },
+          {
+            "field": "lower_95",
+            "label": "Lower 95%",
+            "format": "number"
+          },
+          {
+            "field": "upper_95",
+            "label": "Upper 95%",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "bison_table",
+        "title": "BISoN downstream dyadic estimates",
+        "subtitle": "Sparse Beta(1,20) edge prior; coefficients are on the posterior edge-weight scale.",
+        "dataset": "bison_effects",
+        "sourceId": "bison",
+        "defaultSort": {
+          "field": "estimate",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "effect",
+            "label": "Predictor",
+            "type": "text"
+          },
+          {
+            "field": "estimate",
+            "label": "Median",
+            "format": "number"
+          },
+          {
+            "field": "lower_95",
+            "label": "Lower 95%",
+            "format": "number"
+          },
+          {
+            "field": "upper_95",
+            "label": "Upper 95%",
+            "format": "number"
+          },
+          {
+            "field": "posterior_probability_positive",
+            "label": "P(>0)",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "permutation_table",
+        "title": "Global specification-curve tests",
+        "subtitle": "Mid-p values use half weight for exact ties; conservative plus-one p-values are also shown.",
+        "dataset": "global_tests",
+        "sourceId": "permutation",
+        "defaultSort": {
+          "field": "curve",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "curve",
+            "label": "Curve",
+            "type": "text"
+          },
+          {
+            "field": "statistic",
+            "label": "Statistic",
+            "type": "text"
+          },
+          {
+            "field": "direction",
+            "label": "Direction",
+            "type": "text"
+          },
+          {
+            "field": "p_mid",
+            "label": "Mid-p",
+            "format": "number"
+          },
+          {
+            "field": "p_plus_one",
+            "label": "Plus-one p",
+            "format": "number"
+          },
+          {
+            "field": "permutations",
+            "label": "Complete null curves",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "paper",
+        "label": "Thomas et al. (2015)",
+        "path": "sources/Behavioral Ecology-2015-Thomas-1495-501.pdf",
+        "description": "Original hypotheses, field design, and published analyses."
+      },
+      {
+        "id": "dyads",
+        "label": "Observed giver dyads",
+        "path": "outputs/data/observed-giver-dyads.csv",
+        "query": {
+          "engine": "duckdb",
+          "sql": "SELECT * FROM read_csv_auto('outputs/data/observed-giver-dyads.csv')",
+          "description": "Eligible directed dyads reconstructed by R/01_prepare_data.R.",
+          "language": "SQL",
+          "tables_used": "outputs/data/observed-giver-dyads.csv"
+        }
+      },
+      {
+        "id": "strand",
+        "label": "STRAND model summaries",
+        "path": "outputs/strand/srm-direct-parameter-summary.csv",
+        "query": {
+          "engine": "duckdb",
+          "sql": "SELECT * FROM read_csv_auto('outputs/strand/srm-direct-parameter-summary.csv')",
+          "description": "Posterior summaries from the SRM and siida stochastic block model.",
+          "language": "SQL",
+          "tables_used": "outputs/strand/srm-direct-parameter-summary.csv"
+        }
+      },
+      {
+        "id": "bison",
+        "label": "BISoN summaries",
+        "path": "outputs/bison/hypothesis-summary.csv",
+        "query": {
+          "engine": "duckdb",
+          "sql": "SELECT * FROM read_csv_auto('outputs/bison/hypothesis-summary.csv')",
+          "description": "Network-uncertainty propagation under the sparse Beta(1,20) edge prior.",
+          "language": "SQL",
+          "tables_used": "outputs/bison/hypothesis-summary.csv"
+        }
+      },
+      {
+        "id": "spec",
+        "label": "Specification curves",
+        "path": "outputs/specification-curves/younger-kin-specifications.csv",
+        "query": {
+          "engine": "duckdb",
+          "sql": "SELECT * FROM read_csv_auto('outputs/specification-curves/younger-kin-specifications.csv')",
+          "description": "Multiverse of eligible non-network regression specifications.",
+          "language": "SQL",
+          "tables_used": "outputs/specification-curves/younger-kin-specifications.csv"
+        }
+      },
+      {
+        "id": "permutation",
+        "label": "Global permutation tests",
+        "path": "outputs/specification-curves/combined-global-permutation-test.csv",
+        "query": {
+          "engine": "duckdb",
+          "sql": "SELECT * FROM read_csv_auto('outputs/specification-curves/combined-global-permutation-test.csv')",
+          "description": "Simonsohn-Simmons-Nelson global curve statistics from complete null curves.",
+          "language": "SQL",
+          "tables_used": "outputs/specification-curves/combined-global-permutation-test.csv"
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Contemporary reanalysis of Sámi gift-giving\n\nSTRAND, BISoN, and specification-curve reanalysis of the 2015 gift-network study."
+      },
+      {
+        "id": "summary",
+        "type": "markdown",
+        "body": "## Technical summary\n\nSTRAND supports both same-siida and genetic-relatedness structure in gift ties, with the same-siida coefficient larger in the direct SRM and a strong within-siida block contrast. BISoN does not resolve either predictor after propagating single-observation edge uncertainty; its result is highly prior-sensitive and should be read as a data-suitability warning, not a refutation. Across the non-network multiverse, the proposed younger-kin bias is not supported."
+      },
+      {
+        "id": "metrics",
+        "type": "metric-strip",
+        "cardIds": ["dyads_card", "gifts_card", "spec_card"]
+      },
+      {
+        "id": "strand_heading",
+        "type": "markdown",
+        "body": "## Same-siida structure remains the clearest STRAND signal\n\nThe direct SRM estimates both standardized dyadic predictors as positive. The combined SRM plus siida block model estimates a within-minus-between-siida log-odds contrast of 3.815 (95% interval 2.552 to 5.123). These are associational network effects, not causal estimates.",
+        "sourceId": "strand"
+      },
+      {
+        "id": "strand_chart_block",
+        "type": "chart",
+        "chartId": "strand_effects"
+      },
+      {
+        "id": "strand_table_block",
+        "type": "table",
+        "tableId": "strand_table"
+      },
+      {
+        "id": "bison_heading",
+        "type": "markdown",
+        "body": "## BISoN is under-informed by one binary observation per dyad\n\nUnder the sparse Beta(1,20) edge prior, both 95% intervals overlap zero and the posterior ordering of same-siida versus relatedness is unresolved. The alternative Beta(1,1) prior changes edge probabilities substantially. A partially pooled Stan edge sensitivity had E-BFMI of 0.006–0.012 and was excluded despite zero divergences.",
+        "sourceId": "bison"
+      },
+      {
+        "id": "bison_table_block",
+        "type": "table",
+        "tableId": "bison_table"
+      },
+      {
+        "id": "younger_heading",
+        "type": "markdown",
+        "body": "## The younger-kin hypothesis is not robustly supported\n\nAll 60 planned specifications were estimable. Only 28.3% had the hypothesized negative sign, and none had a 95% interval wholly below zero. The median logit-equivalent effect was 0.044 per recipient decade, slightly opposite the prediction.",
+        "sourceId": "spec"
+      },
+      {
+        "id": "younger_global_text",
+        "type": "markdown",
+        "body": "### Global inference\n\nAcross 480 complete null curves, Simonsohn et al.'s global dominant-sign mid-p values were 0.713, 0.665, and 0.711; the hypothesis-directed tests were also nonsignificant.",
+        "sourceId": "permutation"
+      },
+      {
+        "id": "younger_chart_block",
+        "type": "chart",
+        "chartId": "younger_curve"
+      },
+      {
+        "id": "age_heading",
+        "type": "markdown",
+        "body": "## Recipient age remains a stable null in the count analysis\n\nAcross eight Poisson and negative-binomial specifications, rate ratios ranged from 0.842 to 0.925 and none excluded 1.",
+        "sourceId": "spec"
+      },
+      {
+        "id": "age_chart_block",
+        "type": "chart",
+        "chartId": "recipient_age_curve"
+      },
+      {
+        "id": "permutation_heading",
+        "type": "markdown",
+        "body": "## Global permutation inference confirms the age nulls\n\nFive hundred null datasets were attempted. Twenty younger-kin null curves contained at least one non-estimable sparse-kin model, leaving 480 complete 60-specification curves; all 500 recipient-age curves were complete. No median, dominant-sign share, or significant dominant-sign share was unusual under its null distribution.",
+        "sourceId": "permutation"
+      },
+      {
+        "id": "permutation_table_block",
+        "type": "table",
+        "tableId": "permutation_table"
+      },
+      {
+        "id": "scope",
+        "type": "markdown",
+        "body": "## Scope and definitions\n\nThe reanalysis retains 75 district members as possible recipients but treats only the 30 interviewed license owners as observed givers. This yields 2,220 eligible directed dyads and 71 reported gifts. The 45 non-interviewed outgoing rows are masked as unobserved, not coded as zero. A gift is a reported recent material transfer; same-siida denotes shared summer herding-group membership."
+      },
+      {
+        "id": "methods",
+        "type": "markdown",
+        "body": "## Model specification and validation\n\n**STRAND.** A directed binary SRM estimates sender, recipient, dyadic, reciprocity, relatedness, and same-siida effects. A second STRAND fit combines SRM terms with a stochastic block model defined by summer siida. Four chains retained 4,000 post-warmup draws; both fits had zero divergences and zero maximum-treedepth hits.\n\n**BISoN.** Directed edge probabilities use the conjugate binary BISoN model and propagate 20 posterior network draws into a crossed sender/recipient Bayesian regression. The primary sparse prior is Beta(1,20); Beta(1,1) is a sensitivity.\n\n**Specification curves.** The focal within-kin estimand is recipient age minus giver age per decade, so negative values support the hypothesis. Specifications vary kin threshold, controls, logit/probit link, and giver/recipient dependence structure. A secondary count multiverse varies Poisson versus negative binomial and adjustment sets."
+      },
+      {
+        "id": "limits",
+        "type": "markdown",
+        "body": "## Limitations and robustness\n\nThe nomination instrument capped each giver at one to three gifts, so independent Bernoulli edge models do not reproduce the row-sum choice process. BISoN is designed to benefit from repeated observation effort, whereas every eligible dyad here contributes one binary record. Genetic relatedness is missing for 450 of 2,220 eligible dyads and the primary network fits reproduce the legacy zero fill while retaining a missingness flag. Thirty percent of younger-kin random-effect specifications were singular, but conditional-logit and crossed-effect alternatives lead to the same null conclusion. The evidence supports association, not causal effects."
+      },
+      {
+        "id": "next",
+        "type": "markdown",
+        "body": "## Recommended next steps\n\n1. Treat STRAND as the primary contemporary network analysis and BISoN as a measurement-uncertainty stress test.\n2. Refit relatedness using multiple imputation or a masked missing-data model instead of legacy zero fill.\n3. For new fieldwork, record repeated observation windows and uncapped gift events so BISoN can learn dyad-specific uncertainty.\n4. Add a sender-stratified choice model that conditions exactly on each giver's nomination count."
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "body": "## Further questions\n\nWould the same-siida result persist across seasons or after migration between siidas? Are gifts reciprocated over longer time windows? Does the age pattern differ for vertical versus collateral kin, or by gift type and value?"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-11T19:46:51Z",
+    "status": "ready",
+    "datasets": {
+      "qa": [
+        {
+          "check": "district_nodes",
+          "value": 75
+        },
+        {
+          "check": "interviewed_givers",
+          "value": 30
+        },
+        {
+          "check": "eligible_directed_dyads",
+          "value": 2220
+        },
+        {
+          "check": "observed_gifts",
+          "value": 71
+        },
+        {
+          "check": "same_siida_gifts",
+          "value": 45
+        },
+        {
+          "check": "kin_gifts_r_gt_0",
+          "value": 33
+        },
+        {
+          "check": "masked_unobserved_or_diagonal_cells",
+          "value": 3405
+        },
+        {
+          "check": "eligible_cells_in_strand_likelihood",
+          "value": 2220
+        },
+        {
+          "check": "dyads_missing_age",
+          "value": 390
+        },
+        {
+          "check": "dyads_missing_either_herd_size",
+          "value": 573
+        }
+      ],
+      "strand_effects": [
+        {
+          "effect": "Genetic relatedness",
+          "estimate": 0.704,
+          "lower_95": 0.372,
+          "upper_95": 1.122
+        },
+        {
+          "effect": "Same summer siida",
+          "estimate": 1.108,
+          "lower_95": 0.643,
+          "upper_95": 1.643
+        }
+      ],
+      "bison_effects": [
+        {
+          "effect": "Genetic relatedness",
+          "estimate": 0.11372197,
+          "lower_95": -0.064119547275,
+          "upper_95": 0.25984868425,
+          "posterior_probability_positive": 0.89376666667
+        },
+        {
+          "effect": "Same summer siida",
+          "estimate": 0.04418059,
+          "lower_95": -0.123631393,
+          "upper_95": 0.21098511625,
+          "posterior_probability_positive": 0.70183333333
+        }
+      ],
+      "younger_curve": [
+        {
+          "specification": 1,
+          "estimate": -0.035868326473,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 2,
+          "estimate": 0.046113760014,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 3,
+          "estimate": 0.036652519587,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 4,
+          "estimate": 0.039634477497,
+          "controls": "unadjusted",
+          "link": "probit"
+        },
+        {
+          "specification": 5,
+          "estimate": 0.030918131281,
+          "controls": "unadjusted",
+          "link": "probit"
+        },
+        {
+          "specification": 6,
+          "estimate": 0.04672408285,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 7,
+          "estimate": 0.12166896182,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 8,
+          "estimate": 0.1195772538,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 9,
+          "estimate": 0.13360408397,
+          "controls": "dyadic",
+          "link": "probit"
+        },
+        {
+          "specification": 10,
+          "estimate": 0.13290064866,
+          "controls": "dyadic",
+          "link": "probit"
+        },
+        {
+          "specification": 11,
+          "estimate": 0.082811604615,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 12,
+          "estimate": 0.17906768934,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 13,
+          "estimate": 0.17342136953,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 14,
+          "estimate": 0.18680635803,
+          "controls": "dyadic_and_recipient",
+          "link": "probit"
+        },
+        {
+          "specification": 15,
+          "estimate": 0.18552497742,
+          "controls": "dyadic_and_recipient",
+          "link": "probit"
+        },
+        {
+          "specification": 16,
+          "estimate": -0.035868326473,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 17,
+          "estimate": 0.046113760014,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 18,
+          "estimate": 0.036652519587,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 19,
+          "estimate": 0.039634477497,
+          "controls": "unadjusted",
+          "link": "probit"
+        },
+        {
+          "specification": 20,
+          "estimate": 0.030918131281,
+          "controls": "unadjusted",
+          "link": "probit"
+        },
+        {
+          "specification": 21,
+          "estimate": 0.04672408285,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 22,
+          "estimate": 0.12166896182,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 23,
+          "estimate": 0.1195772538,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 24,
+          "estimate": 0.13360408397,
+          "controls": "dyadic",
+          "link": "probit"
+        },
+        {
+          "specification": 25,
+          "estimate": 0.13290064866,
+          "controls": "dyadic",
+          "link": "probit"
+        },
+        {
+          "specification": 26,
+          "estimate": 0.082811604615,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 27,
+          "estimate": 0.17906768934,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 28,
+          "estimate": 0.17342136953,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 29,
+          "estimate": 0.18680635803,
+          "controls": "dyadic_and_recipient",
+          "link": "probit"
+        },
+        {
+          "specification": 30,
+          "estimate": 0.18552497742,
+          "controls": "dyadic_and_recipient",
+          "link": "probit"
+        },
+        {
+          "specification": 31,
+          "estimate": -0.055529314086,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 32,
+          "estimate": 0.01138365583,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 33,
+          "estimate": -0.0012050924161,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 34,
+          "estimate": 0.0098322103545,
+          "controls": "unadjusted",
+          "link": "probit"
+        },
+        {
+          "specification": 35,
+          "estimate": -0.0045343344945,
+          "controls": "unadjusted",
+          "link": "probit"
+        },
+        {
+          "specification": 36,
+          "estimate": -0.075056286174,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 37,
+          "estimate": 0.043605689598,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 38,
+          "estimate": 0.035449450655,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 39,
+          "estimate": 0.04936669615,
+          "controls": "dyadic",
+          "link": "probit"
+        },
+        {
+          "specification": 40,
+          "estimate": 0.044706614909,
+          "controls": "dyadic",
+          "link": "probit"
+        },
+        {
+          "specification": 41,
+          "estimate": -0.1885642784,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 42,
+          "estimate": 0.063986356869,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 43,
+          "estimate": 0.031092110707,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 44,
+          "estimate": 0.084885517137,
+          "controls": "dyadic_and_recipient",
+          "link": "probit"
+        },
+        {
+          "specification": 45,
+          "estimate": 0.076685617182,
+          "controls": "dyadic_and_recipient",
+          "link": "probit"
+        },
+        {
+          "specification": 46,
+          "estimate": 0.39604370883,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 47,
+          "estimate": -0.039396277313,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 48,
+          "estimate": -0.039396741755,
+          "controls": "unadjusted",
+          "link": "logit"
+        },
+        {
+          "specification": 49,
+          "estimate": -0.04171266672,
+          "controls": "unadjusted",
+          "link": "probit"
+        },
+        {
+          "specification": 50,
+          "estimate": -0.04171284026,
+          "controls": "unadjusted",
+          "link": "probit"
+        },
+        {
+          "specification": 51,
+          "estimate": 0.24129511359,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 52,
+          "estimate": -0.057559872274,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 53,
+          "estimate": -0.057557935246,
+          "controls": "dyadic",
+          "link": "logit"
+        },
+        {
+          "specification": 54,
+          "estimate": -0.053874475575,
+          "controls": "dyadic",
+          "link": "probit"
+        },
+        {
+          "specification": 55,
+          "estimate": -0.053874838016,
+          "controls": "dyadic",
+          "link": "probit"
+        },
+        {
+          "specification": 56,
+          "estimate": 0.10568899213,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 57,
+          "estimate": 0.012327623866,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 58,
+          "estimate": 0.012327885046,
+          "controls": "dyadic_and_recipient",
+          "link": "logit"
+        },
+        {
+          "specification": 59,
+          "estimate": -0.0099079236327,
+          "controls": "dyadic_and_recipient",
+          "link": "probit"
+        },
+        {
+          "specification": 60,
+          "estimate": -0.0099078574833,
+          "controls": "dyadic_and_recipient",
+          "link": "probit"
+        }
+      ],
+      "recipient_age_curve": [
+        {
+          "specification": 1,
+          "rate_ratio": 0.87855246255,
+          "family": "poisson",
+          "controls": "unadjusted"
+        },
+        {
+          "specification": 2,
+          "rate_ratio": 0.84445591619,
+          "family": "poisson",
+          "controls": "sex"
+        },
+        {
+          "specification": 3,
+          "rate_ratio": 0.92382969227,
+          "family": "poisson",
+          "controls": "sex_and_leadership"
+        },
+        {
+          "specification": 4,
+          "rate_ratio": 0.91595594253,
+          "family": "poisson",
+          "controls": "full"
+        },
+        {
+          "specification": 5,
+          "rate_ratio": 0.87843664379,
+          "family": "negative binomial",
+          "controls": "unadjusted"
+        },
+        {
+          "specification": 6,
+          "rate_ratio": 0.8417617534,
+          "family": "negative binomial",
+          "controls": "sex"
+        },
+        {
+          "specification": 7,
+          "rate_ratio": 0.92491247332,
+          "family": "negative binomial",
+          "controls": "sex_and_leadership"
+        },
+        {
+          "specification": 8,
+          "rate_ratio": 0.91028325519,
+          "family": "negative binomial",
+          "controls": "full"
+        }
+      ],
+      "younger_summary": [
+        {
+          "outcome": "Gift given among eligible kin dyads",
+          "focal_effect": "Recipient age minus giver age, per decade; negative favors younger recipients",
+          "attempted_specifications": 60,
+          "valid_specifications": 60,
+          "median_logit_equivalent_estimate": 0.044156152254,
+          "min_estimate": -0.1885642784,
+          "max_estimate": 0.39604370883,
+          "proportion_negative": 0.28333333333,
+          "proportion_interval_below_zero": 0,
+          "singular_fit_proportion": 0.3
+        }
+      ],
+      "recipient_age_summary": [
+        {
+          "outcome": "Number of gifts received",
+          "focal_effect": "Recipient age, per decade",
+          "attempted_specifications": 8,
+          "valid_specifications": 8,
+          "min_rate_ratio": 0.8417617534,
+          "median_rate_ratio": 0.89441785887,
+          "max_rate_ratio": 0.92491247332,
+          "proportion_interval_excludes_one": 0
+        }
+      ],
+      "strand_contrast": [
+        {
+          "estimand": "mean within-siida block effect",
+          "median": -1.9787117444,
+          "mean": -1.975313803,
+          "lower_95": -3.2248932437,
+          "upper_95": -0.74606780492,
+          "posterior_probability_positive": 0.0015
+        },
+        {
+          "estimand": "mean between-siida block effect",
+          "median": -5.8065689122,
+          "mean": -5.8010669517,
+          "lower_95": -6.3683920988,
+          "upper_95": -5.2138932005,
+          "posterior_probability_positive": 0
+        },
+        {
+          "estimand": "within minus between",
+          "median": 3.8145987349,
+          "mean": 3.8257531487,
+          "lower_95": 2.5524403017,
+          "upper_95": 5.122954203,
+          "posterior_probability_positive": 1
+        }
+      ],
+      "global_tests": [
+        {
+          "curve": "younger-kin dyadic curve",
+          "statistic": "median_dominant",
+          "direction": "two-sided, oriented to each curve's dominant sign",
+          "observed": 0.044156152254,
+          "null_median": 0.08785069044,
+          "null_lower_95": 0.0032505238308,
+          "null_upper_95": 0.32950076509,
+          "p_mid": 0.7125,
+          "p_plus_one": 0.7130977131,
+          "permutations": 480
+        },
+        {
+          "curve": "younger-kin dyadic curve",
+          "statistic": "dominant_count",
+          "direction": "two-sided, oriented to each curve's dominant sign",
+          "observed": 43,
+          "null_median": 47,
+          "null_lower_95": 31,
+          "null_upper_95": 60,
+          "p_mid": 0.66458333333,
+          "p_plus_one": 0.67983367983,
+          "permutations": 480
+        },
+        {
+          "curve": "younger-kin dyadic curve",
+          "statistic": "significant_dominant_count",
+          "direction": "two-sided, oriented to each curve's dominant sign",
+          "observed": 0,
+          "null_median": 0,
+          "null_lower_95": 0,
+          "null_upper_95": 10.025,
+          "p_mid": 0.71145833333,
+          "p_plus_one": 1,
+          "permutations": 480
+        },
+        {
+          "curve": "younger-kin dyadic curve",
+          "statistic": "median_expected",
+          "direction": "one-sided, negative age effect predicted",
+          "observed": -0.044156152254,
+          "null_median": -0.05594040131,
+          "null_lower_95": -0.3248828878,
+          "null_upper_95": 0.19363492486,
+          "p_mid": 0.46666666667,
+          "p_plus_one": 0.46777546778,
+          "permutations": 480
+        },
+        {
+          "curve": "younger-kin dyadic curve",
+          "statistic": "expected_count",
+          "direction": "one-sided, negative age effect predicted",
+          "observed": 17,
+          "null_median": 18,
+          "null_lower_95": 0,
+          "null_upper_95": 60,
+          "p_mid": 0.52083333333,
+          "p_plus_one": 0.53222453222,
+          "permutations": 480
+        },
+        {
+          "curve": "younger-kin dyadic curve",
+          "statistic": "significant_expected_count",
+          "direction": "one-sided, negative age effect predicted",
+          "observed": 0,
+          "null_median": 0,
+          "null_lower_95": 0,
+          "null_upper_95": 4,
+          "p_mid": 0.653125,
+          "p_plus_one": 1,
+          "permutations": 480
+        },
+        {
+          "curve": "recipient-age count curve",
+          "statistic": "median_dominant",
+          "direction": "two-sided, oriented to each curve's dominant sign",
+          "observed": 0.11173955664,
+          "null_median": 0.084394491747,
+          "null_lower_95": -0.0036238535192,
+          "null_upper_95": 0.27568038963,
+          "p_mid": 0.368,
+          "p_plus_one": 0.36926147705,
+          "permutations": 500
+        },
+        {
+          "curve": "recipient-age count curve",
+          "statistic": "dominant_count",
+          "direction": "two-sided, oriented to each curve's dominant sign",
+          "observed": 8,
+          "null_median": 8,
+          "null_lower_95": 4,
+          "null_upper_95": 8,
+          "p_mid": 0.387,
+          "p_plus_one": 0.7744510978,
+          "permutations": 500
+        },
+        {
+          "curve": "recipient-age count curve",
+          "statistic": "significant_dominant_count",
+          "direction": "two-sided, oriented to each curve's dominant sign",
+          "observed": 0,
+          "null_median": 0,
+          "null_lower_95": 0,
+          "null_upper_95": 8,
+          "p_mid": 0.578,
+          "p_plus_one": 1,
+          "permutations": 500
+        },
+        {
+          "curve": "recipient-age count curve",
+          "statistic": "median_expected",
+          "direction": "one-sided, negative age effect predicted",
+          "observed": 0.11173955664,
+          "null_median": -0.00025430730348,
+          "null_lower_95": -0.25132307562,
+          "null_upper_95": 0.20434893707,
+          "p_mid": 0.184,
+          "p_plus_one": 0.18562874251,
+          "permutations": 500
+        },
+        {
+          "curve": "recipient-age count curve",
+          "statistic": "expected_count",
+          "direction": "one-sided, negative age effect predicted",
+          "observed": 8,
+          "null_median": 4,
+          "null_lower_95": 0,
+          "null_upper_95": 8,
+          "p_mid": 0.187,
+          "p_plus_one": 0.375249501,
+          "permutations": 500
+        },
+        {
+          "curve": "recipient-age count curve",
+          "statistic": "significant_expected_count",
+          "direction": "one-sided, negative age effect predicted",
+          "observed": 0,
+          "null_median": 0,
+          "null_lower_95": 0,
+          "null_upper_95": 4,
+          "p_mid": 0.534,
+          "p_plus_one": 1,
+          "permutations": 500
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "paper",
+      "label": "Thomas et al. (2015)",
+      "path": "sources/Behavioral Ecology-2015-Thomas-1495-501.pdf",
+      "description": "Original hypotheses, field design, and published analyses."
+    },
+    {
+      "id": "dyads",
+      "label": "Observed giver dyads",
+      "path": "outputs/data/observed-giver-dyads.csv",
+      "query": {
+        "engine": "duckdb",
+        "sql": "SELECT * FROM read_csv_auto('outputs/data/observed-giver-dyads.csv')",
+        "description": "Eligible directed dyads reconstructed by R/01_prepare_data.R.",
+        "language": "SQL",
+        "tables_used": "outputs/data/observed-giver-dyads.csv"
+      }
+    },
+    {
+      "id": "strand",
+      "label": "STRAND model summaries",
+      "path": "outputs/strand/srm-direct-parameter-summary.csv",
+      "query": {
+        "engine": "duckdb",
+        "sql": "SELECT * FROM read_csv_auto('outputs/strand/srm-direct-parameter-summary.csv')",
+        "description": "Posterior summaries from the SRM and siida stochastic block model.",
+        "language": "SQL",
+        "tables_used": "outputs/strand/srm-direct-parameter-summary.csv"
+      }
+    },
+    {
+      "id": "bison",
+      "label": "BISoN summaries",
+      "path": "outputs/bison/hypothesis-summary.csv",
+      "query": {
+        "engine": "duckdb",
+        "sql": "SELECT * FROM read_csv_auto('outputs/bison/hypothesis-summary.csv')",
+        "description": "Network-uncertainty propagation under the sparse Beta(1,20) edge prior.",
+        "language": "SQL",
+        "tables_used": "outputs/bison/hypothesis-summary.csv"
+      }
+    },
+    {
+      "id": "spec",
+      "label": "Specification curves",
+      "path": "outputs/specification-curves/younger-kin-specifications.csv",
+      "query": {
+        "engine": "duckdb",
+        "sql": "SELECT * FROM read_csv_auto('outputs/specification-curves/younger-kin-specifications.csv')",
+        "description": "Multiverse of eligible non-network regression specifications.",
+        "language": "SQL",
+        "tables_used": "outputs/specification-curves/younger-kin-specifications.csv"
+      }
+    },
+    {
+      "id": "permutation",
+      "label": "Global permutation tests",
+      "path": "outputs/specification-curves/combined-global-permutation-test.csv",
+      "query": {
+        "engine": "duckdb",
+        "sql": "SELECT * FROM read_csv_auto('outputs/specification-curves/combined-global-permutation-test.csv')",
+        "description": "Simonsohn-Simmons-Nelson global curve statistics from complete null curves.",
+        "language": "SQL",
+        "tables_used": "outputs/specification-curves/combined-global-permutation-test.csv"
+      }
+    }
+  ]
+}

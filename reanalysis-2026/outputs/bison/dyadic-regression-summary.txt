@@ -1,0 +1,29 @@
+ Family: gaussian 
+  Links: mu = identity 
+Formula: bison_edge_weight ~ Relatedness2SD + SameSiida2SD + (1 | Ego) + (1 | Alter) 
+   Data: mice_obj (Number of observations: 2220) 
+  Draws: 40 chains, each with iter = 1500; warmup = 750; thin = 1;
+         total post-warmup draws = 30000
+
+Multilevel Hyperparameters:
+~Alter (Number of levels: 75) 
+              Estimate Est.Error l-95% CI u-95% CI
+sd(Intercept)     0.07      0.05     0.00     0.18
+
+~Ego (Number of levels: 30) 
+              Estimate Est.Error l-95% CI u-95% CI
+sd(Intercept)     0.06      0.04     0.00     0.15
+
+Regression Coefficients:
+               Estimate Est.Error l-95% CI u-95% CI
+Intercept         -3.56      0.04    -3.64    -3.49
+Relatedness2SD     0.11      0.08    -0.06     0.26
+SameSiida2SD       0.04      0.09    -0.12     0.21
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI
+sigma     1.30      0.04     1.23     1.36
+
+Draws were sampled using sample(hmc). Overall Rhat and ESS estimates
+are not informative for brm_multiple models and are hence not displayed.
+Please see ?brm_multiple for how to assess convergence of such models.
